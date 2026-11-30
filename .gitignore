@@ -489,3 +489,15 @@ vault/appsettings.json
 *.crt
 *.key
 *.csr
+
+# Vite build output
+dist/
+dist-ssr/
+
+# The JavaScript SDK (.esproj) creates a folder literally named "obj\Debug" on Linux
+obj\\Debug/
+
+# SQLite databases (Proxy.Server creates proxy.db on first run)
+*.db
+*.db-shm
+*.db-wal

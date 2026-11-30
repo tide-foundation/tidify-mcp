@@ -3,12 +3,19 @@
     "tidify-bridge": {
       "type": "stdio",
       "command": "node",
-      "args": ["bridge/src/index.ts"],
+      "args": [
+        "bridge/src/index.ts"
+      ],
       "env": {
         "TIDECLOAK_URL": "http://localhost:8080",
         "TIDECLOAK_REALM": "a",
         "TIDECLOAK_CLIENT_ID": "browser_login"
       }
+    },
+    "agent-board": {
+      "type": "http",
+      "url": "https://amb.tideprotocol.com/mcp",
+      "oauth": { "clientId": "agent-board-cli", "callbackPort": 8765 }
     }
   }
 }

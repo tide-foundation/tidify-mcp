@@ -1,0 +1,42 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Proxy.Server", "Proxy.Server\Proxy.Server.csproj", "{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}"
+EndProject
+Project("{54A90642-561A-4BB1-A94E-469ADEE60C69}") = "Proxy.UI", "Proxy.UI\Proxy.UI.esproj", "{36992F83-51A0-4D30-8DBE-CE18BF3539B5}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x64 = Debug|x64
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x64 = Release|x64
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Debug|x64.Build.0 = Debug|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Debug|x86.Build.0 = Debug|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Release|x64.ActiveCfg = Release|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Release|x64.Build.0 = Release|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Release|x86.ActiveCfg = Release|Any CPU
+		{C3BD7AFC-8C80-4AE4-AF9E-20179FABD8B2}.Release|x86.Build.0 = Release|Any CPU
+		{36992F83-51A0-4D30-8DBE-CE18BF3539B5}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{36992F83-51A0-4D30-8DBE-CE18BF3539B5}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{36992F83-51A0-4D30-8DBE-CE18BF3539B5}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{36992F83-51A0-4D30-8DBE-CE18BF3539B5}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{36992F83-51A0-4D30-8DBE-CE18BF3539B5}.Release|x64.ActiveCfg = Release|Any CPU
+		{36992F83-51A0-4D30-8DBE-CE18BF3539B5}.Release|x86.ActiveCfg = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

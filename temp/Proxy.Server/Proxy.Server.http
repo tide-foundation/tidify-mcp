@@ -1,0 +1,25 @@
+@Proxy.Server_HostAddress = http://localhost:5280
+
+GET {{Proxy.Server_HostAddress}}/api/mcps
+Accept: application/json
+
+###
+
+POST {{Proxy.Server_HostAddress}}/api/mcps
+Content-Type: application/json
+
+{
+  "name": "Example",
+  "type": "http",
+  "url": "https://mcp.example.com/mcp",
+  "headers": [{ "key": "X-Api-Key", "value": "secret" }]
+}
+
+###
+
+PUT {{Proxy.Server_HostAddress}}/api/mcps/1/required-roles
+Content-Type: application/json
+
+["admin", "developer"]
+
+###
