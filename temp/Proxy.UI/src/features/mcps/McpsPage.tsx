@@ -1,8 +1,12 @@
+import { Plus } from 'lucide-react'
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router'
+import { addMcp, authorizeUrl, listMcps, setRequiredRoles } from '../../api/mcps.ts'
+import Callout from '../../components/Callout.tsx'
 import AddMcpDialog from './AddMcpDialog/AddMcpDialog.tsx'
-import { addMcp, listMcps, setRequiredRoles } from '../../api/mcps.ts'
 import ConfigureAccessDialog from './ConfigureAccessDialog.tsx'
 import type { Mcp, NewMcp } from './mcp.ts'
+import McpTable from './McpTable.tsx'
 
 // Placeholder roles until they come from Proxy.Server
 const exampleRoles = ['admin', 'developer', 'support', 'viewer']
@@ -10,7 +14,12 @@ const exampleRoles = ['admin', 'developer', 'support', 'viewer']
 function McpsPage() {
   // Undefined until the first load finishes
   const [mcps, setMcps] = useState<Mcp[]>()
-  const [error, setError] = useState<string>()
+  const [searchParams, setSearchParams] = useSearchParams()
+  // A failed sign-in comes back as ?authError=<message>
+  const [error, setError] = useState(() => {
+    const authError = searchParams.get('authError')
+    return authError ? `Couldn't sign in: ${authError}` : undefined
+  })
   const [adding, setAdding] = useState(false)
   // The MCP whose access is being configured, if any
   const [configuring, setConfiguring] = useState<Mcp>()
@@ -26,6 +35,11 @@ function McpsPage() {
     setError(undefined)
     setConfiguring(mcp)
   }
+
+  // Drop ?authError= so a reload doesn't show it again
+  useEffect(() => {
+    if (searchParams.has('authError')) setSearchParams({}, { replace: true })
+  }, [searchParams, setSearchParams])
 
   useEffect(() => {
     listMcps()
@@ -59,10 +73,15 @@ function McpsPage() {
 
   return (
     <>
-      <h1>MCPs</h1>
-      <button onClick={openAdd}>+ Add</button>
+      <div className="page-head">
+        <h1>MCPs</h1>
+        <button type="button" className="btn btn-primary" onClick={openAdd}>
+          <Plus aria-hidden />
+          Add
+        </button>
+      </div>
       {/* While a dialog is open it shows the error itself: the page behind it is covered */}
-      {error && !dialogOpen && <p role="alert">{error}</p>}
+      {error && !dialogOpen && <Callout type="error">{error}</Callout>}
       {adding && <AddMcpDialog onAdd={onAdd} onClose={() => setAdding(false)} error={error} />}
       {configuring && (
         <ConfigureAccessDialog
@@ -74,40 +93,21 @@ function McpsPage() {
         />
       )}
       {!mcps ? (
-        !error && <p>Loading...</p>
+        !error && (
+          <div className="table-wrap" aria-busy="true" aria-label="Loading MCPs">
+            <div className="skeleton" />
+            <div className="skeleton" />
+            <div className="skeleton" />
+          </div>
+        )
       ) : !mcps.length ? (
-        <p>No MCPs yet.</p>
+        <p className="hint">No MCPs yet. Add one to get started.</p>
       ) : (
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Type</th>
-              <th>URL</th>
-              <th>Authenticated</th>
-              <th>Configure Access</th>
-            </tr>
-          </thead>
-          <tbody>
-            {mcps.map((mcp) => (
-              <tr key={mcp.id}>
-                <td>{mcp.name}</td>
-                <td>{mcp.type}</td>
-                <td>{mcp.url}</td>
-                <td>
-                  {mcp.authenticated ? (
-                    <span aria-label="Authenticated">✓</span>
-                  ) : (
-                    <button>Needs Auth</button>
-                  )}
-                </td>
-                <td>
-                  <button onClick={() => openConfigureAccess(mcp)}>Configure Access</button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <McpTable
+          mcps={mcps}
+          onSignIn={(mcp) => window.location.assign(authorizeUrl(mcp.id))}
+          onConfigureAccess={openConfigureAccess}
+        />
       )}
     </>
   )

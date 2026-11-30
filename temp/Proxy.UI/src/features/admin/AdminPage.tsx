@@ -1,5 +1,9 @@
 function AdminPage() {
-  return <h1>Admin</h1>
+  return (
+    <div className="page-head">
+      <h1>Admin</h1>
+    </div>
+  )
 }
 
 export default AdminPage

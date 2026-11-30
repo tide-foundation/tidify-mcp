@@ -24,6 +24,10 @@ namespace Proxy.Server.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Authentication")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("BearerToken")
                         .HasColumnType("TEXT");
 
@@ -61,9 +65,87 @@ namespace Proxy.Server.Data.Migrations
                                 .HasColumnType("TEXT");
                         });
 
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "OAuth", "Proxy.Server.Data.Mcp.OAuth#McpOAuth", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<DateTime?>("AccessTokenExpiresAt")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("ClientId")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("ClientSecret")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Issuer")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("RefreshToken")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Resource")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("Scope")
+                                .HasColumnType("TEXT");
+
+                            b1.Property<string>("TokenEndpoint")
+                                .HasColumnType("TEXT");
+                        });
+
                     b.HasKey("Id");
 
                     b.ToTable("Mcps");
+                });
+
+            modelBuilder.Entity("Proxy.Server.Data.PendingAuthorization", b =>
+                {
+                    b.Property<string>("State")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("CodeVerifier")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Issuer")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("McpId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("RequireIss")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Resource")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Scope")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("TokenEndpoint")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("State");
+
+                    b.HasIndex("McpId");
+
+                    b.ToTable("PendingAuthorizations");
+                });
+
+            modelBuilder.Entity("Proxy.Server.Data.PendingAuthorization", b =>
+                {
+                    b.HasOne("Proxy.Server.Data.Mcp", null)
+                        .WithMany()
+                        .HasForeignKey("McpId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 #pragma warning restore 612, 618
         }

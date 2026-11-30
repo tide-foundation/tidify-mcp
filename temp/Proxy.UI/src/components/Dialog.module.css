@@ -1,0 +1,50 @@
+.dialog {
+  width: calc(100% - 2 * var(--tide-space-4));
+  max-width: 560px;
+  padding: var(--tide-space-8);
+  border: 0;
+  border-radius: var(--tide-radius-2xl);
+  box-shadow: var(--tide-shadow-card);
+  color: var(--tide-text-strong);
+}
+
+.dialog::backdrop {
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.close {
+  position: absolute;
+  top: var(--tide-space-4);
+  right: var(--tide-space-4);
+}
+
+.step {
+  margin-bottom: var(--tide-space-2);
+}
+
+.title {
+  margin-bottom: var(--tide-space-6);
+}
+
+.error {
+  margin-bottom: var(--tide-space-6);
+}
+
+.body > * + * {
+  margin-top: var(--tide-space-6);
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--tide-space-3);
+  margin-top: var(--tide-space-8);
+  padding-top: var(--tide-space-6);
+  border-top: 1px solid var(--tide-line-200);
+}
+
+.end {
+  display: flex;
+  gap: var(--tide-space-3);
+  margin-left: auto;
+}

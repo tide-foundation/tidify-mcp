@@ -12,6 +12,8 @@ Content-Type: application/json
   "name": "Example",
   "type": "http",
   "url": "https://mcp.example.com/mcp",
+  "authentication": "oauth",
+  "oauthClientId": "my-pre-registered-client",
   "headers": [{ "key": "X-Api-Key", "value": "secret" }]
 }
 

@@ -1,14 +1,24 @@
+using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
+using Proxy.Server;
 using Proxy.Server.Data;
+using Proxy.Server.OAuth;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddControllers();
-builder.Services.AddDbContext<ProxyDbContext>(options =>
+builder.Services.AddControllers()
+    .AddJsonOptions(json => json.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+builder.Services.AddOptions<ProxyOptions>()
+    .BindConfiguration(ProxyOptions.Section)
+    .Validate(proxy => proxy.IsValid, "Set Proxy:PublicUrl to the absolute https:// (or localhost) address this server is reached at.")
+    .ValidateOnStart();
+// Also registers ProxyDbContext itself, scoped per request
+builder.Services.AddDbContextFactory<ProxyDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Proxy")));
+builder.Services.AddMcpOAuth();
 
 var app = builder.Build();
 

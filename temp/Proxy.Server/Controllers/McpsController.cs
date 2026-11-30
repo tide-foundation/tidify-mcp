@@ -20,17 +20,13 @@ public class McpsController(ProxyDbContext db) : ControllerBase
 	[HttpPost]
 	public async Task<ActionResult<McpResponse>> Add(AddMcpRequest request, CancellationToken cancellationToken)
 	{
-		if (!Uri.TryCreate(request.Url, UriKind.Absolute, out var url) || url.Scheme != Uri.UriSchemeHttps)
-			ModelState.AddModelError(nameof(request.Url), "The URL must be an absolute https:// address.");
-		if (!ModelState.IsValid)
-			return ValidationProblem(ModelState);
-
 		var mcp = new Mcp
 		{
 			Name = request.Name.Trim(),
 			Type = request.Type.Trim(),
 			Url = request.Url.Trim(),
-			BearerToken = string.IsNullOrWhiteSpace(request.BearerToken) ? null : request.BearerToken,
+			Authentication = request.Authentication,
+			OAuth = new McpOAuth { ClientId = request.OAuthClientId?.Trim(), ClientSecret = request.OAuthClientSecret },
 			Headers = request.Headers.Select(header => new McpHeader { Key = header.Key.Trim(), Value = header.Value }).ToList(),
 			RequiredRoles = CleanRoles(request.RequiredRoles),
 		};

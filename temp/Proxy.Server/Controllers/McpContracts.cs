@@ -3,22 +3,22 @@ using Proxy.Server.Data;
 
 namespace Proxy.Server.Controllers;
 
-// What the UI gets back for an MCP: never the bearer token or header values, which are secrets
+// What the UI gets back for an MCP: never tokens, secrets or header values
 public record McpResponse(
 	int Id,
 	string Name,
 	string Type,
 	string Url,
-	List<string> RequiredRoles,
-	// No sign-in state is stored yet, so for now this means "has a bearer token"
+	McpAuthentication Authentication,
 	bool Authenticated,
+	List<string> RequiredRoles,
 	DateTime UpdatedAt)
 {
 	public static McpResponse From(Mcp mcp) => new(
-		mcp.Id, mcp.Name, mcp.Type, mcp.Url, mcp.RequiredRoles, mcp.BearerToken is not null, mcp.UpdatedAt);
+		mcp.Id, mcp.Name, mcp.Type, mcp.Url, mcp.Authentication, mcp.Authenticated, mcp.RequiredRoles, mcp.UpdatedAt);
 }
 
-public class AddMcpRequest
+public class AddMcpRequest : IValidatableObject
 {
 	[Required, MaxLength(200)]
 	public required string Name { get; init; }
@@ -26,16 +26,31 @@ public class AddMcpRequest
 	[Required, MaxLength(50)]
 	public required string Type { get; init; }
 
-	// Must also be https: checked in McpsController
 	[Required, Url, MaxLength(2048)]
 	public required string Url { get; init; }
 
-	public string? BearerToken { get; init; }
+	public McpAuthentication Authentication { get; init; }
+
+	// Pre-registered OAuth client credentials, for authorization servers without client metadata document support
+	[MaxLength(500)]
+	public string? OAuthClientId { get; init; }
+
+	public string? OAuthClientSecret { get; init; }
 
 	[MaxLength(McpsController.MaxHeaders, ErrorMessage = "An MCP can have at most {1} headers.")]
 	public List<McpHeaderRequest> Headers { get; init; } = [];
 
 	public List<string> RequiredRoles { get; init; } = [];
+
+	public IEnumerable<ValidationResult> Validate(ValidationContext validationContext)
+	{
+		if (!Uri.TryCreate(Url, UriKind.Absolute, out var url) || url.Scheme != Uri.UriSchemeHttps)
+			yield return new("The URL must be an absolute https:// address.", [nameof(Url)]);
+		if (OAuthClientId is not null && Authentication != McpAuthentication.OAuth)
+			yield return new("A client ID only applies to MCPs that use OAuth.", [nameof(OAuthClientId)]);
+		if (OAuthClientSecret is not null && OAuthClientId is null)
+			yield return new("A client secret needs a client ID.", [nameof(OAuthClientSecret)]);
+	}
 }
 
 public class McpHeaderRequest

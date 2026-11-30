@@ -1,0 +1,7 @@
+.advanced[open] > * + * {
+  margin-top: var(--tide-space-6);
+}
+
+.advanced[open] > summary + * {
+  margin-top: var(--tide-space-3);
+}

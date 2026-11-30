@@ -1,6 +1,6 @@
 import { useState, type SubmitEvent } from 'react'
 import type { Mcp } from './mcp.ts'
-import Dialog from '../../components/Dialog.tsx'
+import Dialog, { DialogBody, DialogFooter } from '../../components/Dialog.tsx'
 import RoleSelect from '../../components/RoleSelect.tsx'
 
 type Props = {
@@ -23,13 +23,20 @@ function ConfigureAccessDialog({ mcp, roles, onSave, onClose, error }: Props) {
   return (
     <Dialog title={`Configure access: ${mcp.name}`} error={error} onClose={onClose}>
       <form onSubmit={onSubmit}>
-        <RoleSelect roles={roles} selected={requiredRoles} onChange={setRequiredRoles} />
-        <p>
-          <button type="button" onClick={onClose}>
-            Cancel
-          </button>{' '}
-          <button type="submit">Save</button>
-        </p>
+        <DialogBody>
+          <RoleSelect roles={roles} selected={requiredRoles} onChange={setRequiredRoles} />
+        </DialogBody>
+        <DialogFooter
+          start={
+            <button type="button" className="btn btn-secondary" onClick={onClose}>
+              Cancel
+            </button>
+          }
+        >
+          <button type="submit" className="btn btn-primary">
+            Save
+          </button>
+        </DialogFooter>
       </form>
     </Dialog>
   )

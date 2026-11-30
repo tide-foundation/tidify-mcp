@@ -1,0 +1,35 @@
+.callout {
+  display: flex;
+  gap: var(--tide-space-3);
+  padding: var(--tide-space-4);
+  border-left: 3px solid;
+  font-size: var(--tide-text-small);
+  color: var(--tide-text-strong);
+}
+
+.icon {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+}
+
+.info {
+  background: var(--tide-surface-tint);
+  border-left-color: var(--tide-brand);
+}
+
+/* The gold carries the signal; the text stays black (gold text on white fails contrast) */
+.warning {
+  background: var(--tide-warning-bg);
+  border-left-color: var(--tide-warning-border);
+}
+
+.error {
+  background: var(--tide-white);
+  border-left-color: var(--tide-danger);
+}
+
+.error .icon {
+  color: var(--tide-danger);
+}

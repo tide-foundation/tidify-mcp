@@ -1,0 +1,12 @@
+/* The MCP being added, from step 1 */
+.name {
+  font-weight: var(--tide-weight-medium);
+  font-size: var(--tide-text-small);
+}
+
+.url {
+  font-family: var(--tide-font-mono);
+  font-size: 13px;
+  color: var(--tide-grey-600);
+  word-break: break-all;
+}

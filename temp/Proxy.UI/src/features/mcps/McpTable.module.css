@@ -1,0 +1,24 @@
+.name {
+  font-weight: var(--tide-weight-medium);
+}
+
+/* Mono and truncated, the full URL in the title (guide 8.6) */
+.url {
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--tide-font-mono);
+  font-size: 13px;
+  color: var(--tide-grey-600);
+}
+
+.action {
+  text-align: right;
+}
+
+.needsSignIn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tide-space-3);
+}

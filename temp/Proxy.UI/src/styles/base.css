@@ -1,0 +1,145 @@
+/* Defaults for plain HTML elements, from the Tide style guide. No classes here: see components.css.
+   Selectors stay low in specificity (:where), so any class overrides them. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--tide-surface-page);
+  color: var(--tide-text-strong);
+  font: var(--tide-weight-regular) var(--tide-text-regular) / var(--tide-leading-body) var(--tide-font-sans);
+}
+
+/* Headings: Albert Sans 400, never bold (guide 4.2) */
+h1,
+h2 {
+  font-family: var(--tide-font-heading);
+  font-weight: var(--tide-weight-regular);
+  margin: 0;
+}
+
+/* Admin tools use the h3 size for the page title (guide 8.1) */
+h1 {
+  font-size: var(--tide-text-h3);
+  line-height: var(--tide-leading-display);
+  letter-spacing: var(--tide-tracking-h3);
+}
+
+h2 {
+  font-size: var(--tide-text-h5);
+  line-height: 1.4;
+  letter-spacing: var(--tide-tracking-h5);
+}
+
+p {
+  margin: 0;
+}
+
+/* Form fields (guide 8.3) */
+label,
+legend,
+summary {
+  font: var(--tide-weight-medium) var(--tide-text-small) / 1.4 var(--tide-font-sans);
+  color: var(--tide-text-strong);
+}
+
+input:where(:not([type='radio'], [type='checkbox'])) {
+  width: 100%;
+  height: 48px;
+  padding: 0 var(--tide-space-3);
+  border: 1px solid var(--tide-input-border);
+  border-radius: var(--tide-radius-sharp);
+  background: var(--tide-white);
+  color: var(--tide-text-strong);
+  font: var(--tide-weight-regular) var(--tide-text-regular) / var(--tide-leading-body) var(--tide-font-sans);
+}
+
+input::placeholder {
+  color: var(--tide-grey-500);
+  opacity: 1;
+}
+
+input:hover:not(:disabled) {
+  border-color: var(--tide-black);
+}
+
+input[aria-invalid='true'] {
+  border: 2px solid var(--tide-danger);
+}
+
+input:disabled {
+  background: var(--tide-surface-200);
+  border-color: var(--tide-line-300);
+  color: var(--tide-grey-500);
+}
+
+input[type='radio'],
+input[type='checkbox'] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--tide-brand);
+}
+
+fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0 0 var(--tide-space-2);
+}
+
+summary {
+  cursor: pointer;
+}
+
+/* Tables (guide 8.6) */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--tide-text-small);
+}
+
+th {
+  text-align: left;
+  font-weight: var(--tide-weight-medium);
+  color: var(--tide-grey-600);
+  padding: var(--tide-space-3) var(--tide-space-4);
+  border-bottom: 1px solid var(--tide-border);
+  background: var(--tide-surface-subtle);
+}
+
+td {
+  height: 52px;
+  padding: var(--tide-space-3) var(--tide-space-4);
+  border-bottom: 1px solid var(--tide-line-200);
+  vertical-align: middle;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover td {
+  background: var(--tide-surface-subtle);
+}
+
+/* Focus: a 2px ring with a 2px offset, everywhere (guide 7.1, 8.3) */
+:focus-visible,
+input:focus {
+  outline: 2px solid var(--tide-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

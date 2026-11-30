@@ -1,0 +1,21 @@
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tide-space-3);
+  margin-top: var(--tide-space-3);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: var(--tide-space-3);
+  align-items: center;
+}
+
+.row input {
+  min-width: 0;
+}
+
+.add {
+  margin-top: var(--tide-space-4);
+}

@@ -1,4 +1,6 @@
+import { Search } from 'lucide-react'
 import { useState } from 'react'
+import styles from './RoleSelect.module.css'
 
 type Props = {
   roles: string[]
@@ -19,21 +21,24 @@ function RoleSelect({ roles, selected, onChange }: Props) {
   return (
     <fieldset>
       <legend>Required roles</legend>
-      <input
-        type="search"
-        value={search}
-        onChange={(event) => setSearch(event.target.value)}
-        placeholder="Search roles"
-        aria-label="Search roles"
-        autoFocus
-      />
+      <div className={styles.search}>
+        <Search className={styles.searchIcon} aria-hidden />
+        <input
+          type="search"
+          value={search}
+          onChange={(event) => setSearch(event.target.value)}
+          placeholder="Search roles"
+          aria-label="Search roles"
+          autoFocus
+        />
+      </div>
       {/* Listed so selections stay visible while the search hides them */}
-      <p>Selected: {selected.length ? selected.join(', ') : 'none'}</p>
+      <p className={`hint ${styles.selected}`}>Selected: {selected.length ? selected.join(', ') : 'none'}</p>
       {matches.length ? (
-        <ul>
+        <ul className={styles.list}>
           {matches.map((role) => (
             <li key={role}>
-              <label>
+              <label className={styles.role}>
                 <input
                   type="checkbox"
                   checked={selected.includes(role)}
@@ -45,7 +50,7 @@ function RoleSelect({ roles, selected, onChange }: Props) {
           ))}
         </ul>
       ) : (
-        <p>No roles match "{search}".</p>
+        <p className={`hint ${styles.empty}`}>No roles match "{search}".</p>
       )}
     </fieldset>
   )

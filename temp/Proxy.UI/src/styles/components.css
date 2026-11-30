@@ -1,0 +1,185 @@
+/* Classes shared across components, from the Tide style guide (section 8) and its worked example (~/mcp-manager).
+   Styles used by one component only live next to it as a CSS module instead. */
+
+/* Page (guide 8.1) */
+.page {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--tide-space-12) var(--tide-space-8);
+}
+
+.page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--tide-space-6);
+  margin-bottom: var(--tide-space-8);
+}
+
+.page > * + :not(.page-head) {
+  margin-top: var(--tide-space-6);
+}
+
+/* Breakpoints can't use tokens (guide 5.3): 640px is sm */
+@media (max-width: 640px) {
+  .page {
+    padding: var(--tide-space-8) var(--tide-container-pad-mobile);
+  }
+}
+
+/* Buttons: compact 40px in the app (guide 7.1, 8.8) */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--tide-space-2);
+  height: 40px;
+  padding: 0 var(--tide-space-4);
+  border: 1px solid transparent;
+  border-radius: var(--tide-radius-sharp);
+  background: none;
+  font: var(--tide-weight-medium) var(--tide-text-small) / 1 var(--tide-font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.btn-primary {
+  background: var(--tide-brand);
+  border-color: var(--tide-brand);
+  color: var(--tide-text-on-dark);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--tide-brand-deep);
+}
+
+.btn-secondary {
+  border-color: var(--tide-border-strong);
+  color: var(--tide-text-brand);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: rgba(10, 66, 70, 0.1);
+}
+
+/* Destructive inline actions are text buttons (guide 8.8) */
+.btn-danger {
+  padding: 0 var(--tide-space-1);
+  color: var(--tide-danger);
+}
+
+.btn-icon {
+  width: 40px;
+  padding: 0;
+  color: var(--tide-text-strong);
+}
+
+.btn-icon:hover {
+  background: var(--tide-surface-200);
+}
+
+/* Text under fields and in muted places (guide 8.3) */
+.hint {
+  font-size: var(--tide-text-small);
+  color: var(--tide-grey-500);
+}
+
+.error {
+  font-size: var(--tide-text-small);
+  color: var(--tide-danger);
+}
+
+.mono {
+  font-family: var(--tide-font-mono);
+  font-size: var(--tide-text-small);
+}
+
+/* Status (guide 8.7): an icon and a word, never an icon alone */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tide-space-2);
+  font-size: var(--tide-text-small);
+}
+
+.status svg {
+  width: 16px;
+  height: 16px;
+  color: var(--tide-brand);
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--tide-warning-border);
+  border-radius: var(--tide-radius-pill);
+  background: var(--tide-warning-bg);
+  font: var(--tide-weight-medium) 13px / 1 var(--tide-font-sans);
+}
+
+/* Choice cards (guide 8.4) */
+.option {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: var(--tide-space-2) var(--tide-space-3);
+  padding: var(--tide-space-4);
+  border: 1px solid var(--tide-border);
+  border-radius: var(--tide-radius-2xl);
+  cursor: pointer;
+}
+
+.option + .option {
+  margin-top: var(--tide-space-3);
+}
+
+.option:has(input:checked) {
+  border-color: var(--tide-border-strong);
+  background: var(--tide-surface-tint);
+}
+
+.option input {
+  margin-top: 2px;
+}
+
+.option-title {
+  font-size: var(--tide-text-regular);
+  font-weight: var(--tide-weight-regular);
+}
+
+.option .hint {
+  grid-column: 2;
+}
+
+/* Tables (guide 8.6) */
+.table-wrap {
+  border: 1px solid var(--tide-border);
+  border-radius: var(--tide-radius-2xl);
+  /* Scrolls sideways on narrow screens rather than cutting columns off */
+  overflow-x: auto;
+  background: var(--tide-white);
+}
+
+/* Placeholder in the shape of content that is loading (guide 8.10) */
+.skeleton {
+  height: 52px;
+  background: var(--tide-surface-200);
+}
+
+.skeleton + .skeleton {
+  border-top: 1px solid var(--tide-white);
+}

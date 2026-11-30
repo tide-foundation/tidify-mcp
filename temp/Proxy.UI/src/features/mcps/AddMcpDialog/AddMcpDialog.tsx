@@ -18,7 +18,7 @@ function AddMcpDialog({ onAdd, onClose, error }: Props) {
   const change: DraftChange = (patch) => setDraft((current) => ({ ...current, ...patch }))
 
   return (
-    <Dialog title="Add MCP" error={error} onClose={onClose}>
+    <Dialog title="Add MCP" step={step === 'server' ? 'Step 1 of 2' : 'Step 2 of 2'} error={error} onClose={onClose}>
       {step === 'server' ? (
         <ServerStep draft={draft} onChange={change} onCancel={onClose} onContinue={() => setStep('authentication')} />
       ) : (

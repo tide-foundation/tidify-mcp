@@ -14,9 +14,18 @@ export function addMcp(mcp: NewMcp): Promise<Mcp> {
       name: mcp.name,
       type: 'http',
       url: mcp.url,
+      authentication: mcp.authentication,
+      oauthClientId: mcp.oauthClientId,
+      oauthClientSecret: mcp.oauthClientSecret,
       headers: mcp.headers.map((header) => ({ key: header.name, value: header.value })),
     }),
   })
+}
+
+// Not fetched: the browser navigates here, goes through the authorization server's sign-in, and comes back to /mcps
+// (with ?authError=<message> if it failed)
+export function authorizeUrl(id: number): string {
+  return `/api/mcps/${id}/authorize`
 }
 
 export function setRequiredRoles(id: number, requiredRoles: string[]): Promise<Mcp> {
