@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+import { useTideCloak } from '@tidecloak/react'
 import logo from '../assets/tide-logo_white.svg'
 import styles from './AppHeader.module.css'
 
@@ -7,8 +8,11 @@ const tabs = [
   { to: '/admin', label: 'Admin' },
 ]
 
-// The app's top bar: the Tide wordmark and the section tabs (guide 3.5, 8.2). NavLink marks the current tab with aria-current.
+// The app's top bar: the Tide wordmark, the section tabs (guide 3.5, 8.2) and who is signed in. NavLink marks the
+// current tab with aria-current.
 function AppHeader() {
+  const { logout, getValueFromIdToken } = useTideCloak()
+
   return (
     <header className={styles.header}>
       <img className={styles.wordmark} src={logo} alt="Tide" />
@@ -19,6 +23,12 @@ function AppHeader() {
           </NavLink>
         ))}
       </nav>
+      <div className={styles.user}>
+        <span>{getValueFromIdToken('preferred_username') ?? '…'}</span>
+        <button type="button" onClick={logout}>
+          Log out
+        </button>
+      </div>
     </header>
   )
 }

@@ -47,3 +47,28 @@
 .tabs a:focus-visible {
   outline-color: var(--tide-brand-accent);
 }
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--tide-space-4);
+  font: var(--tide-weight-medium) var(--tide-text-small) / 1 var(--tide-font-sans);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.user button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tide-text-on-dark);
+  font: inherit;
+  cursor: pointer;
+}
+
+.user button:hover {
+  text-decoration: underline;
+}
+
+.user button:focus-visible {
+  outline-color: var(--tide-brand-accent);
+}

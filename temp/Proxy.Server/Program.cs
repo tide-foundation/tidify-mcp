@@ -69,6 +69,20 @@ app.Map("{**path}", (HttpContext context, McpProxyForwarder forwarder) => forwar
     //.RequireAuthorization()
     .WithOrder(-1);
 
+// During login TideCloak loads /tide_dpop/iss/{hex}/aud/{hex}/tide_dpop_auth.html from the UI's origin to confirm the
+// browser holds its DPoP key. Every such path gets the same page from the UI build, with the headers it needs to load.
+app.MapGet("/tide_dpop/{**path}", (HttpContext context, IWebHostEnvironment env) =>
+{
+    var page = env.WebRootFileProvider.GetFileInfo("tide_dpop_auth.html");
+    if (!page.Exists || page.PhysicalPath is null)
+        return Results.NotFound();
+
+    context.Response.Headers.ContentSecurityPolicy =
+        "default-src 'self'; script-src 'self' 'sha256-utc6UrebuHOyLd/2aiMXS/p1EDy9UZBDe/XEMKDw9Mc='; style-src 'self' 'sha256-F7OJTdJYct4J+cQfuJUoDauitndqt8pAc8EbA8gwDPU='";
+    context.Response.Headers["Allow-CSP-From"] = "*";
+    return Results.File(page.PhysicalPath, "text/html; charset=utf-8");
+});
+
 // Client-side routes fall through to the UI. Unknown /api and /.well-known paths get a 404 instead of the UI's page, so
 // clients probing for metadata (e.g. /.well-known/oauth-authorization-server) see that it isn't there.
 app.MapFallback("/api/{**path}", () => Results.NotFound());

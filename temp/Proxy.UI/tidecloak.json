@@ -1,0 +1,40 @@
+{
+  "realm": "agents-prod-settings",
+  "auth-server-url": "https://staging.dauth.me/",
+  "ssl-required": "all",
+  "resource": "agent-proxy-browser-login",
+  "public-client": true,
+  "confidential-port": 0,
+  "jwk": {
+    "keys": [
+      {
+        "kid": "zYYZlr5_hHYLuSYCRUqmcUVg2ShYT9ZYWaVoX6PA72E",
+        "kty": "OKP",
+        "alg": "EdDSA",
+        "use": "sig",
+        "crv": "Ed25519",
+        "x": "1O7hTx9418VWlXjf3W1ZCExlWmhKaJH0sl5-n6CYaCo"
+      }
+    ]
+  },
+  "backgroundUrl": "https://staging.dauth.me/realms/agents-prod-settings/tide-idp-resources/images/BACKGROUND_IMAGE",
+  "logoUrl": "https://staging.dauth.me/realms/agents-prod-settings/tide-idp-resources/images/LOGO",
+  "homeOrkUrl": "https://sork1.tideprotocol.com",
+  "vendorId": "57adc05d-7dcc-404d-bddd-652403c06d53",
+  "client-origin-auth-http://127.0.0.1:8765": "zp6EHyeJgljFsHdvfpY8SDxGi1WNy2m6pjjeqyFvtnYM2KKvJu3PO1g7ouzlN5TToVMm3C1I1YQl6QjJ4X74BQ==",
+  "client-origin-auth-https://claude.ai": "jDq9wK9fHqB5E4d8rDdtauDwp9xQ1GQT379gXFwz2JMjq4M0u05XCZdSklVmERzk/lpXqwJbpGhF2ACcaixdDA==",
+  "client-origin-auth-http://127.0.0.1:8766": "XqW0WO+w5uzWbfu5IIybUyeqWnSPgKRFYgOyvzL0UFAmR+3x/zdxGwprM42lfQJT2a4k1yd27yPBK2h10lYDCw==",
+  "client-origin-auth-https://claude.com": "pvFFJCwluv3U/HjWRMOPFl7DRTXKNdZE4pmVZnAFHaIh/zTUXPWd0Ny+HbUUY1XRA1yltuNiRfk8CmloxS2jDg==",
+  "client-origin-auth-https://staging.dauth.me": "Qjnpx3sPGPNvnwbj6lbg3VagEIBtnYh+kfMjcAh2J7kM/yY8R7cFXGpBHHpEF/m/VxDwuof0nt1Y4941YVGVAg==",
+  "client-origin-auth-https://agentproxy.tideprotocol.com": "YGMcHqx//xhJ1b6xFRA633b35d3mTGI84xUrGkHYmdtkYDwuUIDJ2nU+5yWmvCnljQVCsVHL5tnfAP9AZ6x+BQ==",
+  "client-origin-auth-http://localhost:8766": "AVqVMCNG8io+fdU6sK+cgQuR29qw0OZaEcwAWPzhlM1Lrmri8N/yoDvQI2atLDdg7Xkc1z34D0x6nChIinRpDw==",
+  "client-origin-auth-http://localhost:8765": "rAQk122hEfIMLnsf8P2cL7f7DFxv2XUrRBEHoEags9MA+uFE6axwXwxnfn66tjKQW9EJnNZKra3kf3Kk+MHmBw==",
+  "gVVK": "D4EEE14F1F78D7C5569578DFDD6D59084C655A684A6891F4B25E7E9FA098682A",
+  "vvkId": "57adc05d-7dcc-404d-bddd-652403c06d53",
+  "orkUrl": "https://sork1.tideprotocol.com",
+  "payerPublic": "20000011d6a0e8212d682657147d864b82d10e92776c15ead43dcfdc100ebf4dcfe6a8",
+  "obfGVVK": "D4EEE14F1F78D7C5569578DFDD6D59084C655A684A6891F4B25E7E9FA098682A",
+  "gVRKCertificate": "eDp3lPu1IX0lu5bEAW92cUCtLZ+aZoFzfq63CJTb7UX1oBZ44crwSCRPkh0ofPj5vH/o98DSRWfNuGGRYGyuAg==",
+  "thresholdT": 3,
+  "thresholdN": 5
+}
