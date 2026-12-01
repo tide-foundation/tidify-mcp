@@ -50,16 +50,12 @@ app.MapStaticAssets();
 
 app.MapControllers();
 
-// Every path on <flattened server>.<ProxyDomain> is forwarded to that MCP server. Order -1 puts it ahead of the
-// controllers and static files, which would otherwise win on a matching path like /api/mcps.
-// Off unless --ProxyDomain is set, as the forwarder can't start without it.
-if (app.Configuration["ProxyDomain"] is { Length: > 0 })
-{
-    app.Map("{**path}", (HttpContext context, McpProxyForwarder forwarder) => forwarder.ForwardAsync(context))
-        .RequireHost($"*.{McpProxyForwarder.GetProxyDomain(app.Configuration)}")
-        //.RequireAuthorization()
-        .WithOrder(-1);
-}
+// Every path on <flattened server>.<ProxyDomain> (Proxy:PublicUrl's host) is forwarded to that MCP server. Order -1 puts
+// it ahead of the controllers and static files, which would otherwise win on a matching path like /api/mcps.
+app.Map("{**path}", (HttpContext context, McpProxyForwarder forwarder) => forwarder.ForwardAsync(context))
+    .RequireHost($"*.{app.Services.GetRequiredService<IOptions<ProxyOptions>>().Value.ProxyDomain}")
+    //.RequireAuthorization()
+    .WithOrder(-1);
 
 // Client-side routes fall through to the UI
 app.MapFallbackToFile("/index.html");

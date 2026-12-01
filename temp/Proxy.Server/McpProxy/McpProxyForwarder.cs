@@ -1,15 +1,16 @@
 using System.Net;
 using Microsoft.AspNetCore.Http.Features;
+using Microsoft.Extensions.Options;
 
 namespace Proxy.Server.McpProxy;
 
 /// <summary>
 /// Forwards a request to the MCP server named by its host:
 ///   https://amb-tideprotocol-com.agentproxy.tideprotocol.com/mcp -> https://amb.tideprotocol.com/mcp
-/// Program.cs maps it as an endpoint for every path on *.ProxyDomain, so ASP.NET authorization applies to it.
+/// Program.cs maps it as an endpoint for every path on *.ProxyDomain (Proxy:PublicUrl's host), so ASP.NET authorization applies to it.
 /// A singleton: one HttpClient and one rate limiter for every request.
 /// </summary>
-public class McpProxyForwarder(IConfiguration config)
+public class McpProxyForwarder(IConfiguration config, IOptions<ProxyOptions> options)
 {
 	// Headers about this one connection (or meant for the proxy itself): not passed on in either direction.
 	// Authorization is the agent's credential for the proxy, so it never reaches the MCP server. WWW-Authenticate is the
@@ -20,13 +21,7 @@ public class McpProxyForwarder(IConfiguration config)
 		"Authorization", "WWW-Authenticate"
 	};
 
-	private readonly string proxyDomain = GetProxyDomain(config);
-
-	// The --ProxyDomain argument, without surrounding spaces or dots
-	public static string GetProxyDomain(IConfiguration config) => (config.GetValue<string>("ProxyDomain")
-		?? throw new InvalidOperationException("Missing the proxy domain. Pass it as --ProxyDomain=<domain>"))
-		.Trim()
-		.Trim('.');
+	private readonly string proxyDomain = options.Value.ProxyDomain;
 
 	// "amb-tideprotocol-com.agentproxy.tideprotocol.com" is proxied; "agentproxy.tideprotocol.com" itself isn't
 	public static bool IsProxiedHost(string host, string proxyDomain)

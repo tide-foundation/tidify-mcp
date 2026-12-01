@@ -11,6 +11,9 @@ public class ProxyOptions
 	// Lets OAuth calls go to http:// and to loopback/private addresses, e.g. a local authorization server. Development only.
 	public bool AllowInsecureOAuthEndpoints { get; init; }
 
+	// The MCP forwarder serves <flattened server>.<ProxyDomain>, e.g. *.proxy.example.com
+	public string ProxyDomain => PublicUrl.IdnHost;
+
 	public Uri OAuthRedirectUri => new(BaseUrl, "api/oauth/callback");
 	public Uri ClientMetadataUrl => new(BaseUrl, "api/oauth/client-metadata.json");
 
