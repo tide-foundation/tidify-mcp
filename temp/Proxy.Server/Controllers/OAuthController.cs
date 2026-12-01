@@ -56,6 +56,10 @@ public class OAuthController(McpAuthorizationFlow flow, IOptions<ProxyOptions> o
 		ResponseTypes: ["code"],
 		TokenEndpointAuthMethod: "none"), OAuthJson.Options);
 
+	// What an authorization server must allow for a pre-registered client, e.g. Keycloak's "Valid redirect URIs"
+	[HttpGet("oauth/client")]
+	public OAuthClientResponse Client() => new(options.Value.OAuthRedirectUri.AbsoluteUri);
+
 	// Lax, so the browser sends it on the authorization server's redirect back
 	CookieOptions StateCookieOptions(TimeSpan? maxAge) => new()
 	{
@@ -69,3 +73,5 @@ public class OAuthController(McpAuthorizationFlow flow, IOptions<ProxyOptions> o
 	RedirectResult BackToMcps(string? error) =>
 		Redirect(error is null ? "/mcps" : QueryHelpers.AddQueryString("/mcps", "authError", error));
 }
+
+public record OAuthClientResponse(string RedirectUri);

@@ -37,7 +37,7 @@ public class AddMcpRequest : IValidatableObject
 
 	public string? OAuthClientSecret { get; init; }
 
-	[MaxLength(McpsController.MaxHeaders, ErrorMessage = "An MCP can have at most {1} headers.")]
+	[MaxLength(ManageMcpsController.MaxHeaders, ErrorMessage = "An MCP can have at most {1} headers.")]
 	public List<McpHeaderRequest> Headers { get; init; } = [];
 
 	public List<string> RequiredRoles { get; init; } = [];

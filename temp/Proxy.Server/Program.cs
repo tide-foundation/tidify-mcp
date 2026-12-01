@@ -1,24 +1,42 @@
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
 using Proxy.Server;
+using Proxy.Server.Controllers;
 using Proxy.Server.Data;
+using Proxy.Server.McpProxy;
 using Proxy.Server.OAuth;
+using Proxy.Server.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
 builder.Services.AddControllers()
     .AddJsonOptions(json => json.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter()));
+    
 builder.Services.AddOptions<ProxyOptions>()
     .BindConfiguration(ProxyOptions.Section)
     .Validate(proxy => proxy.IsValid, "Set Proxy:PublicUrl to the absolute https:// (or localhost) address this server is reached at.")
     .ValidateOnStart();
+
 // Also registers ProxyDbContext itself, scoped per request
 builder.Services.AddDbContextFactory<ProxyDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("Proxy")));
+
+builder.Services.AddScoped<McpService>();
+
 builder.Services.AddMcpOAuth();
+
+// Forwards client requests to MCP servers. Follows no redirects, and reaches only public addresses unless insecure endpoints are allowed.
+builder.Services.AddHttpClient(McpController.HttpClientName, http => http.Timeout = TimeSpan.FromSeconds(30))
+    .ConfigurePrimaryHttpMessageHandler(services => new SocketsHttpHandler
+    {
+        AllowAutoRedirect = false,
+        UseCookies = false,
+        ConnectCallback = services.GetRequiredService<IOptions<ProxyOptions>>().Value.AllowInsecureOAuthEndpoints
+            ? null : OAuthHttpClient.ConnectToPublicAddressAsync,
+    });
+
+builder.Services.AddSingleton<McpProxyForwarder>();
 
 var app = builder.Build();
 
@@ -30,13 +48,18 @@ using (var scope = app.Services.CreateScope())
 app.UseDefaultFiles();
 app.MapStaticAssets();
 
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-}
-
 app.MapControllers();
+
+// Every path on <flattened server>.<ProxyDomain> is forwarded to that MCP server. Order -1 puts it ahead of the
+// controllers and static files, which would otherwise win on a matching path like /api/mcps.
+// Off unless --ProxyDomain is set, as the forwarder can't start without it.
+if (app.Configuration["ProxyDomain"] is { Length: > 0 })
+{
+    app.Map("{**path}", (HttpContext context, McpProxyForwarder forwarder) => forwarder.ForwardAsync(context))
+        .RequireHost($"*.{McpProxyForwarder.GetProxyDomain(app.Configuration)}")
+        //.RequireAuthorization()
+        .WithOrder(-1);
+}
 
 // Client-side routes fall through to the UI
 app.MapFallbackToFile("/index.html");

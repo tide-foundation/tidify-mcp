@@ -1,0 +1,10 @@
+.copy {
+  display: flex;
+  align-items: center;
+  gap: var(--tide-space-1);
+}
+
+.copy input {
+  flex: 1;
+  min-width: 0;
+}

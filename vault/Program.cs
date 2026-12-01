@@ -60,7 +60,6 @@ if (builder.Configuration["ProxyDomain"] is { Length: > 0 })
 {
 	var proxyDomain = McpProxyForwardingMiddleware.GetProxyDomain(builder.Configuration);
 	app.MapWhen(context => McpProxyForwardingMiddleware.IsProxiedHost(context.Request.Host.Host, proxyDomain), proxied => proxied
-		.UseMiddleware<LoopbackPeerMiddleware>()
 		.UseMiddleware<AllowedMcpServerMiddleware>() // reads AllowedMcpServers from the configuration
 		.UseMiddleware<McpProxyAuthenticationMiddleware>()
 		.UseMiddleware<McpProxyForwardingMiddleware>()); // reads ProxyDomain from the configuration itself
