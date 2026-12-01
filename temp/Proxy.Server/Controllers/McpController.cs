@@ -12,7 +12,7 @@ using Proxy.Server.Services;
 namespace Proxy.Server.Controllers;
 
 [ApiController]
-//[Authorize]
+[Authorize]
 [Route("mcp")]
 public class McpController(McpService mcpService, McpTokenService tokenService, IHttpClientFactory httpClients) : ControllerBase
 {

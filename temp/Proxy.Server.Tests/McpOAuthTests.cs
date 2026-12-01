@@ -25,7 +25,9 @@ public sealed class McpOAuthTests : IAsyncLifetime
 		proxy = new WebApplicationFactory<Program>().WithWebHostBuilder(host => host
 			.UseSetting("ConnectionStrings:Proxy", $"Data Source={databasePath}")
 			.UseSetting("Proxy:PublicUrl", PublicUrl)
-			.UseSetting("Proxy:AllowInsecureOAuthEndpoints", "true"));
+			.UseSetting("Proxy:AllowInsecureOAuthEndpoints", "true")
+			.UseSetting("Keycloak:AuthServerUrl", "https://keycloak.test/")
+			.UseSetting("Keycloak:Realm", "test"));
 		browser = Browser();
 	}
 

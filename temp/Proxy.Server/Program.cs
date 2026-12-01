@@ -2,6 +2,7 @@ using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Proxy.Server;
+using Proxy.Server.Authentication;
 using Proxy.Server.Controllers;
 using Proxy.Server.Data;
 using Proxy.Server.McpProxy;
@@ -26,6 +27,8 @@ builder.Services.AddScoped<McpService>();
 
 builder.Services.AddMcpOAuth();
 
+builder.Services.AddAgentAuthentication(builder.Configuration);
+
 // Forwards client requests to MCP servers. Follows no redirects, and reaches only public addresses unless insecure endpoints are allowed.
 builder.Services.AddHttpClient(McpController.HttpClientName, http => http.Timeout = TimeSpan.FromSeconds(30))
     .ConfigurePrimaryHttpMessageHandler(services => new SocketsHttpHandler
@@ -47,6 +50,9 @@ using (var scope = app.Services.CreateScope())
 // Serves the UI's production build from wwwroot
 app.UseDefaultFiles();
 app.MapStaticAssets();
+
+app.UseAuthentication();
+app.UseAuthorization();
 
 app.MapControllers();
 
