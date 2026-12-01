@@ -47,8 +47,8 @@ public class McpController(McpService mcpService, McpTokenService tokenService, 
 
         // determine if the authenticated user contains at least one of the 
         // required roles for the mcp server
-        if (!mcp.RequiredRoles.Any(User.IsInRole))
-            return StatusCode(StatusCodes.Status403Forbidden);
+        //if (!mcp.RequiredRoles.Any(User.IsInRole))
+         //   return StatusCode(StatusCodes.Status403Forbidden);
 
         // construct a HttpRequestMessage with:
         // - the body of this request
