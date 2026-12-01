@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Options;
 using Proxy.Server;
@@ -41,7 +42,12 @@ builder.Services.AddHttpClient(McpController.HttpClientName, http => http.Timeou
 
 builder.Services.AddSingleton<McpProxyForwarder>();
 
+// Behind nginx, which ends TLS: X-Forwarded-Proto says the request was https. Only trusted from loopback (nginx on this machine).
+builder.Services.Configure<ForwardedHeadersOptions>(options => options.ForwardedHeaders = ForwardedHeaders.XForwardedProto);
+
 var app = builder.Build();
+
+app.UseForwardedHeaders();
 
 // Creates the database on first run and applies any migrations it hasn't had yet
 using (var scope = app.Services.CreateScope())
@@ -63,7 +69,10 @@ app.Map("{**path}", (HttpContext context, McpProxyForwarder forwarder) => forwar
     //.RequireAuthorization()
     .WithOrder(-1);
 
-// Client-side routes fall through to the UI
+// Client-side routes fall through to the UI. Unknown /api and /.well-known paths get a 404 instead of the UI's page, so
+// clients probing for metadata (e.g. /.well-known/oauth-authorization-server) see that it isn't there.
+app.MapFallback("/api/{**path}", () => Results.NotFound());
+app.MapFallback("/.well-known/{**path}", () => Results.NotFound());
 app.MapFallbackToFile("/index.html");
 
 app.Run();
